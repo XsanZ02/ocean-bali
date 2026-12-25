@@ -3,6 +3,7 @@ import { Phone } from 'lucide-react';
 import Reveal from '@/src/components/motion/Reveal';
 import { EDITORIAL_IMAGES, RESTAURANT_PROFILE } from '@/src/data/restaurant';
 import { useRevealOnce } from '@/src/hooks/useRevealOnce';
+import { assetUrl } from '@/src/utils/assetUrl';
 
 interface ClosingReservationProps {
   onReserveClick: () => void;
@@ -32,7 +33,7 @@ export default function ClosingReservation({
           className="pointer-events-none absolute inset-0 overflow-hidden"
         >
           <img
-            src={EDITORIAL_IMAGES.closingBanner}
+            src={assetUrl(EDITORIAL_IMAGES.closingBanner)}
             alt=""
             loading="eager"
             decoding="async"

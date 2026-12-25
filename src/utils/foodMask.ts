@@ -1,4 +1,5 @@
 import type { FoodMaskPolygon, FoodSurfaceMask } from '@/src/types/restaurant';
+import { assetUrl } from '@/src/utils/assetUrl';
 
 /**
  * Ray-casting point-in-polygon test in normalized 0..100 stage coordinates.
@@ -84,7 +85,7 @@ export function loadAlphaMaskSampler(imageUrl: string): Promise<AlphaMaskSampler
       });
     };
     img.onerror = () => reject(new Error(`Failed to load alpha mask: ${imageUrl}`));
-    img.src = imageUrl;
+    img.src = assetUrl(imageUrl);
   });
 }
 

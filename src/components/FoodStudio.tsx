@@ -33,6 +33,7 @@ import {
   getMaskRegionAt,
   isPointInsideFoodMask,
 } from '@/src/utils/distributionEngine';
+import { assetUrl } from '@/src/utils/assetUrl';
 import {
   getMaskAnchorPoints,
   loadAlphaMaskSampler,
@@ -1182,7 +1183,7 @@ export default function FoodStudio({
             >
               {/* Dark basalt & jade tabletop backdrop */}
               <img
-                src={STUDIO_TABLETOP_IMAGE}
+                src={assetUrl(STUDIO_TABLETOP_IMAGE)}
                 alt=""
                 aria-hidden="true"
                 draggable={false}
@@ -1208,7 +1209,7 @@ export default function FoodStudio({
                 ) : (
                   <img
                     key={`complete-${dish.id}`}
-                    src={dish.completePlatedImage}
+                    src={assetUrl(dish.completePlatedImage)}
                     alt={dish.completePlatedAlt}
                     draggable={false}
                     onError={() => markAssetMissing(dish.completePlatedImage)}
@@ -1229,7 +1230,7 @@ export default function FoodStudio({
                     </div>
                   ) : (
                     <img
-                      src={dish.layeredAssets.plateImage}
+                      src={assetUrl(dish.layeredAssets.plateImage)}
                       alt={dish.layeredAssets.plateAlt}
                       draggable={false}
                       onError={() => markAssetMissing(dish.layeredAssets!.plateImage)}
@@ -1253,7 +1254,7 @@ export default function FoodStudio({
                     </div>
                   ) : (
                     <img
-                      src={dish.layeredAssets.mainDishImage}
+                      src={assetUrl(dish.layeredAssets.mainDishImage)}
                       alt={dish.layeredAssets.mainDishAlt}
                       draggable={false}
                       onError={() => markAssetMissing(dish.layeredAssets!.mainDishImage)}
@@ -1315,8 +1316,8 @@ export default function FoodStudio({
                     left: `${activeMask.centerXPct}%`,
                     top: `${activeMask.centerYPct}%`,
                     transform: 'translate(-50%, -50%)',
-                    WebkitMaskImage: `url(${activeMask.image})`,
-                    maskImage: `url(${activeMask.image})`,
+                    WebkitMaskImage: `url(${assetUrl(activeMask.image)})`,
+                    maskImage: `url(${assetUrl(activeMask.image)})`,
                     WebkitMaskSize: '100% 100%',
                     maskSize: '100% 100%',
                     WebkitMaskRepeat: 'no-repeat',
@@ -1344,7 +1345,7 @@ export default function FoodStudio({
                     {stroke.particles.map((particle) => (
                       <img
                         key={particle.id}
-                        src={particle.variantUrl}
+                        src={assetUrl(particle.variantUrl)}
                         alt=""
                         draggable={false}
                         style={{
@@ -1406,7 +1407,7 @@ export default function FoodStudio({
                     }`}
                   >
                     <img
-                      src={layer.variantUrl}
+                      src={assetUrl(layer.variantUrl)}
                       alt={meta.alt}
                       draggable={false}
                       style={{ filter: meta.distribution.shadowCss }}
@@ -1693,7 +1694,7 @@ export default function FoodStudio({
                           <span className="text-[10px] text-sand-dim">N/A</span>
                         ) : (
                           <img
-                            src={topping.image}
+                            src={assetUrl(topping.image)}
                             alt=""
                             aria-hidden="true"
                             draggable={false}
@@ -1827,7 +1828,7 @@ export default function FoodStudio({
                         >
                           <span className="flex min-w-0 items-center gap-2">
                             <img
-                              src={meta.image}
+                              src={assetUrl(meta.image)}
                               alt=""
                               aria-hidden="true"
                               className="h-5 w-5 shrink-0 object-contain"
@@ -1889,7 +1890,7 @@ export default function FoodStudio({
             className="pointer-events-none fixed z-[70] transition-[opacity,transform] duration-100"
           >
             <img
-              src={floatingVariantUrl}
+              src={assetUrl(floatingVariantUrl)}
               alt=""
               draggable={false}
               style={{

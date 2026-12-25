@@ -3,6 +3,7 @@ import { ArrowDownRight } from 'lucide-react';
 import { HERO_SLIDE_DURATION_MS, HERO_SLIDES } from '@/src/data/heroSlides';
 import { usePrefersReducedMotion } from '@/src/hooks/usePrefersReducedMotion';
 import { useSubtleParallax } from '@/src/hooks/useSubtleParallax';
+import { assetUrl } from '@/src/utils/assetUrl';
 
 interface HeroSlideshowProps {
   onReserveClick: () => void;
@@ -108,7 +109,7 @@ export default function HeroSlideshow({ onReserveClick }: HeroSlideshowProps) {
             >
               <img
                 key={isActive ? `${slide.id}-${cycleKey}` : slide.id}
-                src={slide.image}
+                src={assetUrl(slide.image)}
                 alt={slide.imageAlt}
                 loading="eager"
                 decoding={idx === 0 ? 'sync' : 'async'}

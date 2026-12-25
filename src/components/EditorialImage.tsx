@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Utensils } from 'lucide-react';
 import { useRevealOnce } from '@/src/hooks/useRevealOnce';
+import { assetUrl } from '@/src/utils/assetUrl';
 
 interface EditorialImageProps {
   src: string;
@@ -57,7 +58,7 @@ export default function EditorialImage({
             className={`h-full w-full ${shouldReveal ? 'reveal-curtain-media' : ''}`}
           >
             <img
-              src={src}
+              src={assetUrl(src)}
               alt={alt}
               loading="eager"
               decoding="async"

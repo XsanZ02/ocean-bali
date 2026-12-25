@@ -207,8 +207,8 @@ ocean-bali/
 ### Installation & Local Development
 
 ```bash
-# 1. Clone your copy of the repository
-git clone <your-repository-url>/ocean-bali.git
+# 1. Clone the repository
+git clone https://github.com/XsanZ02/ocean-bali.git
 cd ocean-bali
 
 # 2. Install dependencies (Bun matches bun.lock)
@@ -241,6 +241,10 @@ bun run preview
 ### Environment Variables
 
 The current application runs **completely client-side** and requires **no API keys or environment variables** to run locally. `.env.example` contains starter placeholders (`GEMINI_API_KEY`, `APP_URL`) from the workspace template, which are not read by the frontend code.
+
+### Deployment Note (GitHub Pages)
+
+This workspace does **not** currently include a `.github/workflows/` deployment file, `gh-pages` dependency, or custom `base` option in `vite.config.ts`. Deploying to a project subpath (`/<repo-name>/`) on GitHub Pages requires adding `base: '/ocean-bali/'` in `vite.config.ts` and updating root-relative asset URLs (`/src/assets/images/...`, `/images/food-studio/...`) or deploying to a root domain.
 
 ---
 
@@ -288,8 +292,8 @@ The current application runs **completely client-side** and requires **no API ke
 
 <div align="center">
 
-### Explore **Ocean Dynasty Bali** · `ocean-bali`
+### Explore **Ocean Dynasty Bali** · [`XsanZ02/ocean-bali`](https://github.com/XsanZ02/ocean-bali)
 
-*Crafted as a portfolio study in restrained hospitality art direction, editorial layout rhythm, and tactile 2D web interaction.*
+*Independent portfolio project by **[@XsanZ02](https://github.com/XsanZ02)** — crafted as a study in restrained hospitality art direction, editorial layout rhythm, and tactile 2D web interaction.*
 
 </div>

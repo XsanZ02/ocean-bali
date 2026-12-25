@@ -3,6 +3,7 @@ import { Utensils } from 'lucide-react';
 import Reveal from '@/src/components/motion/Reveal';
 import { DINING_SPACES, RESTAURANT_PROFILE } from '@/src/data/restaurant';
 import { useRevealOnce } from '@/src/hooks/useRevealOnce';
+import { assetUrl } from '@/src/utils/assetUrl';
 
 interface PrivateDiningSectionProps {
   onInquireClick: () => void;
@@ -63,7 +64,7 @@ export default function PrivateDiningSection({
                   >
                     <div className="pd-image-scale h-full w-full">
                       <img
-                        src={RESTAURANT_PROFILE.privateDiningImage}
+                        src={assetUrl(RESTAURANT_PROFILE.privateDiningImage)}
                         alt="Luxury Cantonese private dining room at Ocean Dynasty Bali featuring a grand circular dark marble table with recessed walnut lazy Susan, dark stoneware settings, antique brass flatware, glowing bronze ring chandelier, carved wooden lattice screens, and twilight tropical garden views."
                         loading="eager"
                         decoding="async"
