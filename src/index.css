@@ -1,0 +1,518 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #0e0c0b;
+  --color-surface: #161311;
+  --color-surface-elevated: #1f1b18;
+  --color-brass: #c6a25f;
+  --color-brass-hover: #d8b779;
+  --color-brass-muted: #8f7443;
+  --color-ivory: #f3ece1;
+  --color-sand: #a89b8b;
+  --color-sand-dim: #968a7a;
+  --color-jade: #5c7c70;
+  --color-hairline: rgba(198, 162, 95, 0.18);
+  --color-hairline-subtle: rgba(243, 236, 225, 0.1);
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Cinematic Hero Slideshow Palette Tokens */
+  --color-hero-ink: #101d1c;
+  --color-hero-jade: #193b36;
+  --color-hero-ivory: #d9cfb9;
+  --color-hero-bronze: #a98b61;
+  --color-hero-cinnabar: #a64b37;
+
+  /* Unified Luxury Cinematic Motion Tokens */
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-tactile: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --dur-micro: 220ms;
+  --dur-ui: 420ms;
+  --dur-reveal: 820ms;
+  --dur-curtain: 1050ms;
+  --dur-hero: 1650ms;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    color-scheme: dark;
+  }
+
+  body {
+    overflow-x: clip;
+    min-height: 100svh;
+    letter-spacing: 0.01em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hairline-divider {
+  border-color: var(--color-hairline);
+}
+
+.hairline-subtle {
+  border-color: var(--color-hairline-subtle);
+}
+
+/* Editorial hairline underline sweep — transform-only, zero layout shift */
+.editorial-link {
+  position: relative;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background-color: var(--color-brass);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-ui) var(--ease-silk);
+  pointer-events: none;
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ============================================================
+   Hero Film Opening Choreography (GPU transform & opacity only)
+   ============================================================ */
+@keyframes hero-backdrop-reveal {
+  from {
+    opacity: 0;
+    transform: scale(1.055);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-text-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-backdrop-in {
+  animation: hero-backdrop-reveal var(--dur-hero) var(--ease-silk) both;
+  will-change: transform, opacity;
+}
+
+.hero-eyebrow-in {
+  animation: hero-fade 760ms var(--ease-silk) 160ms both;
+}
+
+.hero-title-in {
+  animation: hero-text-rise 900ms var(--ease-silk) 280ms both;
+}
+
+.hero-copy-in {
+  animation: hero-text-rise 820ms var(--ease-silk) 460ms both;
+}
+
+.hero-cta-in {
+  animation: hero-text-rise 780ms var(--ease-silk) 620ms both;
+}
+
+/* ============================================================
+   Cinematic Hero Slideshow — Ken Burns, Progress & Copy Reveals
+   ============================================================ */
+:root {
+  --hero-slide-duration: 7000ms;
+  --hero-ken-duration: 8400ms;
+}
+
+@keyframes hero-kb-drift-a {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.06) translate3d(-1.1%, -0.5%, 0);
+  }
+}
+
+@keyframes hero-kb-drift-b {
+  from {
+    transform: scale(1.05) translate3d(-0.9%, -0.4%, 0);
+  }
+  to {
+    transform: scale(1) translate3d(0.6%, 0.3%, 0);
+  }
+}
+
+@keyframes hero-kb-drift-c {
+  from {
+    transform: scale(1) translate3d(0.8%, 0.2%, 0);
+  }
+  to {
+    transform: scale(1.06) translate3d(-0.6%, -0.6%, 0);
+  }
+}
+
+@keyframes hero-kb-drift-d {
+  from {
+    transform: scale(1) translate3d(-0.7%, 0.2%, 0);
+  }
+  to {
+    transform: scale(1.06) translate3d(0.7%, -0.4%, 0);
+  }
+}
+
+.hero-kb-a {
+  animation: hero-kb-drift-a var(--hero-ken-duration) linear both;
+}
+
+.hero-kb-b {
+  animation: hero-kb-drift-b var(--hero-ken-duration) linear both;
+}
+
+.hero-kb-c {
+  animation: hero-kb-drift-c var(--hero-ken-duration) linear both;
+}
+
+.hero-kb-d {
+  animation: hero-kb-drift-d var(--hero-ken-duration) linear both;
+}
+
+.hero-kb-a[data-paused="true"],
+.hero-kb-b[data-paused="true"],
+.hero-kb-c[data-paused="true"],
+.hero-kb-d[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+@keyframes hero-progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-progress-bar {
+  transform-origin: left center;
+  animation: hero-progress-fill var(--hero-slide-duration) linear forwards;
+}
+
+.hero-progress-bar[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+.hero-slide-eyebrow {
+  animation: hero-fade 700ms var(--ease-silk) 140ms both;
+}
+
+.hero-slide-title {
+  animation: hero-text-rise 900ms var(--ease-silk) 260ms both;
+}
+
+.hero-slide-copy {
+  animation: hero-text-rise 820ms var(--ease-silk) 420ms both;
+}
+
+.hero-slide-cta {
+  animation: hero-text-rise 760ms var(--ease-silk) 560ms both;
+}
+
+/* ============================================================
+   Scroll-triggered reveal states (latched once via IntersectionObserver)
+   ============================================================ */
+.reveal-fade-up {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity var(--dur-reveal) var(--ease-silk),
+    transform var(--dur-reveal) var(--ease-silk);
+}
+
+.reveal-fade-up[data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-fade {
+  opacity: 0;
+  transition: opacity var(--dur-reveal) var(--ease-silk);
+}
+
+.reveal-fade[data-revealed="true"] {
+  opacity: 1;
+}
+
+.reveal-rule {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 960ms var(--ease-curtain);
+}
+
+.reveal-rule[data-revealed="true"] {
+  transform: scaleX(1);
+}
+
+/* Cinematic image curtain reveal + subtle inner scale settle */
+.reveal-curtain {
+  clip-path: inset(0 0 18% 0);
+  opacity: 0.15;
+  transition:
+    clip-path var(--dur-curtain) var(--ease-curtain),
+    opacity 820ms var(--ease-silk);
+}
+
+.reveal-curtain[data-revealed="true"] {
+  clip-path: inset(0 0 0% 0);
+  opacity: 1;
+}
+
+.reveal-curtain-media {
+  transform: scale(1.055);
+  transition: transform 1300ms var(--ease-silk);
+}
+
+.reveal-curtain[data-revealed="true"] .reveal-curtain-media {
+  transform: scale(1);
+}
+
+/* Private Dining editorial photograph slow mask & scale reveal */
+.pd-image-mask {
+  clip-path: inset(0 0 10% 0);
+  opacity: 0;
+  transition:
+    clip-path 1150ms var(--ease-curtain),
+    opacity 880ms var(--ease-silk);
+}
+
+.pd-image-mask[data-revealed="true"] {
+  clip-path: inset(0 0 0% 0);
+  opacity: 1;
+}
+
+.pd-image-scale {
+  transform: scale(1.06);
+  transition: transform 1550ms var(--ease-silk);
+}
+
+.pd-image-mask[data-revealed="true"] .pd-image-scale {
+  transform: scale(1);
+}
+
+/* ============================================================
+   Client-side panel, dish crossfade, drawer & tactile Food Studio motion
+   ============================================================ */
+@keyframes editorial-fade-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-editorial-in {
+  animation: editorial-fade-in 380ms var(--ease-silk) both;
+}
+
+@keyframes studio-crossfade-in {
+  from {
+    opacity: 0;
+    transform: scale(1.018);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-studio-crossfade {
+  animation: studio-crossfade-in 520ms var(--ease-silk) both;
+}
+
+@keyframes studio-copy-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-studio-copy {
+  animation: studio-copy-in 420ms var(--ease-silk) both;
+}
+
+@keyframes garnish-settle {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-garnish-settle {
+  animation: garnish-settle 220ms var(--ease-tactile) both;
+}
+
+@keyframes grain-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.animate-grain-in {
+  animation: grain-fade-in 200ms var(--ease-tactile) both;
+}
+
+@keyframes drawer-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawer-panel-in {
+  from {
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-drawer-backdrop {
+  animation: drawer-backdrop-in 300ms var(--ease-silk) both;
+}
+
+.animate-drawer-panel {
+  animation: drawer-panel-in 460ms var(--ease-silk) both;
+}
+
+@keyframes overlay-fade-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-overlay-in {
+  animation: overlay-fade-in 340ms var(--ease-silk) both;
+}
+
+/* Reduced motion static guarantee */
+@media (prefers-reduced-motion: reduce) {
+  .hero-backdrop-in,
+  .hero-eyebrow-in,
+  .hero-title-in,
+  .hero-copy-in,
+  .hero-cta-in,
+  .hero-kb-a,
+  .hero-kb-b,
+  .hero-kb-c,
+  .hero-kb-d,
+  .hero-progress-bar,
+  .hero-slide-eyebrow,
+  .hero-slide-title,
+  .hero-slide-copy,
+  .hero-slide-cta,
+  .animate-editorial-in,
+  .animate-studio-crossfade,
+  .animate-studio-copy,
+  .animate-garnish-settle,
+  .animate-grain-in,
+  .animate-drawer-backdrop,
+  .animate-drawer-panel,
+  .animate-overlay-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .hero-progress-bar {
+    transform: scaleX(1) !important;
+  }
+
+  .reveal-fade-up,
+  .reveal-fade,
+  .reveal-rule,
+  .reveal-curtain,
+  .reveal-curtain-media,
+  .pd-image-mask,
+  .pd-image-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  .editorial-link::after {
+    transition: none !important;
+  }
+}

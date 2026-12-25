@@ -1,0 +1,6 @@
+{
+  "name": "Ocean Dynasty Bali",
+  "description": "An unofficial editorial luxury redesign concept for Ocean Dynasty Bali featuring Cantonese live seafood gastronomy, private dining, reservations, and an interactive photorealistic Food Studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
